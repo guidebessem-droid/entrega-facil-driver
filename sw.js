@@ -1,4 +1,4 @@
-const CACHE='entrega-facil-driver-v0.8.1';
+const CACHE='entrega-facil-driver-v0.8.3';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./logo.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('entrega-facil-driver-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
