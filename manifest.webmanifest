@@ -1,0 +1,17 @@
+{
+  "name": "Entrega Fácil Driver",
+  "short_name": "Entrega Fácil",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090a0c",
+  "theme_color": "#090a0c",
+  "description": "Gerenciador inteligente de romaneios e rotas de entrega. Conta e sincronização em nuvem.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

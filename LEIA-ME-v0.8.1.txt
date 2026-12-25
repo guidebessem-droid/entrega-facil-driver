@@ -1,0 +1,36 @@
+ENTREGA FÁCIL DRIVER — VERSÃO 0.8.1 (INTEGRAÇÃO INICIAL SUPABASE)
+
+ESTA VERSÃO FOI PREPARADA A PARTIR DA BASE-ESTAVEL-v0.7.8 CONTIDA NO PACOTE 0.8.0 ENVIADO PELO USUÁRIO.
+
+O QUE FOI ADICIONADO
+- Cliente Supabase JS v2 carregado por CDN.
+- Credenciais do projeto: Project URL e Publishable Key (chave pública).
+- Área “Conta e sincronização” em Ajustes.
+- Cadastro por e-mail/senha, login e logout.
+- Consulta e gravação do estado do motorista em public.driver_state.
+- RLS do banco mantém o acesso limitado ao usuário autenticado.
+- Ações explícitas para enviar os dados locais à nuvem e baixar os dados da nuvem.
+- Salvamento local continua sendo feito antes da sincronização; sem sessão ou sem internet, o app continua em modo local.
+- Se houver dados locais e remotos, o app pergunta antes de substituir a cópia local.
+- Cache do service worker atualizado para v0.8.1.
+
+O QUE NÃO FOI DECLARADO COMO TESTADO
+- Não foi possível executar login/cadastro contra o projeto real nem validar confirmação de e-mail a partir deste ambiente.
+- Não foi feito teste de rua no Android desta versão.
+- A integração depende do SQL já executado no projeto Supabase e de acesso à internet para carregar a biblioteca Supabase JS do CDN.
+- A confirmação de e-mail pode exigir ajuste de Authentication > URL Configuration > Site URL/Redirect URLs para o endereço HTTPS onde o app será hospedado.
+
+PRIMEIRO TESTE NO ANDROID
+1. Hospede os arquivos desta pasta em um endereço HTTPS (não abra index.html como arquivo local).
+2. Abra o app e entre em Ajustes > Conta e sincronização.
+3. Crie uma conta com e-mail válido e senha de pelo menos 6 caracteres.
+4. Se o Supabase solicitar confirmação, confirme pelo e-mail e volte ao app para entrar.
+5. Com a conta conectada, importe um romaneio de teste e use “Enviar para nuvem”.
+6. Confira no Supabase Table Editor que existe uma linha em public.driver_state.
+7. Faça o teste de recuperação em outro navegador/dispositivo com a mesma conta usando “Baixar da nuvem”.
+
+IMPORTANTE
+- A chave incluída é a Publishable Key, apropriada para cliente público. Nunca coloque Secret Key/service_role no frontend.
+- Não compartilhe senhas de usuários.
+- Não apague a versão 0.7.8 nem a 0.7.5; estão incluídas como cópias de segurança no pacote de continuidade.
+- A sincronização automática é acionada após alterações de dados quando há sessão ativa; os botões manuais permanecem disponíveis para envio/recuperação.
