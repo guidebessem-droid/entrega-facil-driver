@@ -1,0 +1,23 @@
+ENTREGA FÁCIL DRIVER — VERSÃO 0.9.3 CANDIDATA DE TESTE
+
+CORREÇÃO URGENTE: ORDEM ORIGINAL DO ROMANEIO
+
+- Importa a coluna “Ordem” (também aceita “Ordem do pacote”, “Order” e “Package Order”) separadamente da coluna “Parada”.
+- Salva o valor original como campo `order` de cada pacote.
+- A correção de latitude/longitude não altera `order`.
+- A otimização pode mudar a sequência de visita/parada, mas não o identificador Ordem original.
+- A lista e os detalhes dos marcadores exibem a Ordem original.
+- O campo é parte do objeto do pacote e acompanha salvamento local, exportação e sincronização Supabase.
+- O cache do service worker foi atualizado para v0.9.3.
+
+IMPORTANTE SOBRE DADOS JÁ IMPORTADOS
+Se o romaneio anterior tinha uma coluna “Ordem” que a 0.9.2 não reconhecia, o número correto não existe nos dados já salvos. Para preencher o campo corretamente, será necessário importar novamente o romaneio original. A versão 0.9.3 usa como fallback a sequência antiga quando não há `order`; ela não inventa o número original.
+
+TESTES NECESSÁRIOS NO CELULAR
+1. Importar o romaneio original e confirmar Ordem em alguns pacotes.
+2. Corrigir a localização de um pacote.
+3. Otimizar as paradas.
+4. Conferir que a Ordem do pacote continua igual.
+5. Fechar/abrir o app e conferir persistência; sincronizar nuvem e conferir novamente.
+
+A candidata foi preparada para testes técnicos locais; ainda não foi publicada nem validada em campo.
