@@ -1,0 +1,21 @@
+ENTREGA FÁCIL DRIVER — VERSÃO 0.9.1
+
+Esta versão parte da candidata 0.9.0 e corrige a otimização de rota.
+
+MUDANÇAS
+- A otimização usa uma única consulta global do OSRM Trip, com a posição GPS atual fixada como origem e todos os destinos pendentes considerados juntos.
+- Removida a divisão em blocos de 49 destinos, que podia produzir uma sequência ruim entre blocos.
+- A ordem dos pacotes só é alterada depois de validar a resposta completa do serviço. Em caso de falha, a ordem original é preservada.
+- Limite explícito de 99 destinos físicos por rota (além da origem GPS), evitando dividir artificialmente uma rota. Romaneios com até 200 pacotes continuam aceitos, desde que tenham no máximo 99 destinos agrupados.
+- Agrupamento conservador: endereço normalizado, bairro, cidade, CEP e coordenadas até 35 metros. O campo Stop da planilha não é usado sozinho para juntar endereços.
+- Cache do service worker atualizado para 0.9.1.
+
+IMPORTANTE
+- O OSRM Trip usa heurística de inserção distante para 10 ou mais pontos; é uma aproximação global, não uma garantia matemática de menor distância ou menor tempo.
+- O serviço público OSRM pode ficar indisponível ou limitar consultas. Se falhar, a ordem original é mantida e o app informa que não otimizou.
+- A otimização não substitui a conferência dos endereços e coordenadas no mapa.
+- Esta versão foi validada por inspeção do código, sintaxe JavaScript e teste de agrupamento com a planilha real de 27/12/2026: 102 pacotes foram agrupados em 89 destinos, dentro do limite de 99. Não foi possível validar a resposta real do servidor OSRM em aparelho Android nem fazer teste de campo nesta sessão.
+- Não foi publicada no GitHub. A versão 0.8.3 permanece como rollback estável.
+
+PUBLICAÇÃO
+Substitua os arquivos do repositório pelos arquivos deste ZIP mantendo os nomes: index.html, sw.js, manifest.webmanifest, icon.svg e logo.svg.
