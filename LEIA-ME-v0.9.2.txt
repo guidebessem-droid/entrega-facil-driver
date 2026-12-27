@@ -1,0 +1,29 @@
+ENTREGA FÁCIL DRIVER — VERSÃO 0.9.2 CANDIDATA DE TESTE
+
+NOVA FUNÇÃO: CORREÇÃO DE LOCALIZAÇÃO COMPARTILHADA
+- Em cada pacote, o botão “Corrigir ponto” permite colar conteúdo de localização recebido pelo WhatsApp.
+- Lê coordenadas em texto, geo:, links completos do Google Maps com @lat,lng, parâmetros q/query/ll/destination/center e formatos !3d/!4d ou !2d/!3d.
+- Mostra as coordenadas identificadas antes de salvar; o motorista precisa conferir e confirmar.
+- Guarda a coordenada anterior em previousLocation e registra origem/data da correção.
+- Salva usando a persistência local e a sincronização existentes; depois orienta tocar em “Otimizar paradas”.
+- Não marca pacote como entregue automaticamente.
+
+LIMITAÇÕES
+- Links curtos maps.app.goo.gl / goo.gl/maps não são expandidos automaticamente. Abra o link no navegador, espere o Maps carregar e copie a URL completa da barra de endereço.
+- Localização ao vivo do WhatsApp não é importada; use localização fixa compartilhada ou link de mapa.
+- O app não lê conversas nem acessa contatos do WhatsApp: copiar e colar é manual.
+- Sempre confira o ponto antes de confirmar.
+
+TESTES TÉCNICOS EXECUTADOS NESTA REVISÃO
+- Sintaxe JavaScript inline validada com node --check.
+- Parser testado com 9 casos: coordenadas simples, geo:, Google Maps @lat,lng, q codificado, q com vírgula, !3d/!4d, !2d/!3d, link curto e coordenadas fora do limite. Todos passaram.
+- Integridade do ZIP verificada.
+
+AINDA NÃO VALIDADO
+- Teste em aparelho Android com links reais copiados do WhatsApp.
+- Teste de campo de correção de ponto e recálculo da rota.
+
+DADOS E COMPATIBILIDADE
+- Mantém a mesma chave de armazenamento local e a estrutura de sincronização Supabase da versão anterior.
+- Não apaga romaneio nem progresso intencionalmente. Mesmo assim, faça teste inicial com cuidado e mantenha o backup/rollback.
+- A publicação desta versão no mesmo endereço GitHub Pages substitui o app servido naquele endereço; a 0.9.1 fica preservada no ZIP de rollback, não simultaneamente ativa no mesmo endereço.
