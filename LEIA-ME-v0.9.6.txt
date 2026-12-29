@@ -1,0 +1,13 @@
+ENTREGA FÁCIL DRIVER — CANDIDATA 0.9.6
+
+Mudança principal: identidade visual e organização da tela inicial conforme mockup aprovado pelo usuário.
+
+- Mapa claro em tons de cinza na parte superior, com ruas e bairros.
+- Contadores de entregues, pendentes e total entre mapa e informações dos pacotes.
+- Cartão de próxima entrega com endereço, bairro, destinatário, Ordem e rastreamento.
+- Ações de corrigir ponto, navegar, marcar entregue e ver detalhes.
+- Navegação inferior Início, Pacotes, Ajustes e Mais.
+- Importar Romaneio em botão fixo no rodapé.
+- Mantém a estrutura de dados, chave local, Supabase, Ordem, localização WhatsApp, GPS, otimização e fluxo de entregas da 0.9.5.
+
+A interface foi reorganizada sem alterar deliberadamente a lógica de negócio. É candidata para teste; validar no Android, especialmente rolagem, mapa, botões inferiores, importação, modal de correção e navegação.
