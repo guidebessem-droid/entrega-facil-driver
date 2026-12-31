@@ -1,0 +1,20 @@
+ENTREGA FÁCIL DRIVER — CANDIDATA v0.9.7
+
+Base: candidata v0.9.6 enviada pelo usuário.
+
+ALTERAÇÕES:
+- Layout reorganizado seguindo o modelo aprovado com identidade do caminhão já presente no logo.
+- Logo de caminhão no cabeçalho; controles Minha Localização, Otimizar Rota, Iniciar Rota (circular) e Parar Navegação abaixo do cartão da próxima entrega.
+- Barra Início, Pacotes, Ajustes e Mais fixa no rodapé da tela.
+- Importar Romaneio movido para dentro do conteúdo rolável; não fica fixo.
+- Marcadores do mapa agora oferecem Marcar entregue em cada pacote pendente, com confirmação.
+- A confirmação usa a função de status existente, que salva estado local e agenda sincronização Supabase.
+- Navegação até o pacote selecionado continua disponível no popup.
+
+PRESERVAÇÃO:
+- Não altera schema Supabase, chave local, importador, correção de ponto, Ordem, GPS, otimização ou navegação existentes.
+- Não altera dados já armazenados no aparelho ou na nuvem.
+
+VALIDAÇÃO:
+- ZIP e sintaxe JavaScript devem ser verificados antes da publicação.
+- Candidata não testada em aparelho real. Testar marcadores com múltiplos pacotes no mesmo endereço, marcar entrega, sincronização, rolagem e navegação antes de publicar.
